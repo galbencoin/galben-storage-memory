@@ -1,2 +1,4 @@
 galben.org/node/internal/storage v0.0.0-20261225201507-aecbc34ee1fc h1:PkU8JZ1TWrfFSSFEy4uOn7z8AWPo1hfi5VFynfGQJoc=
 galben.org/node/internal/storage v0.0.0-20261225201507-aecbc34ee1fc/go.mod h1:9YyP9CQhB+CPAgat/Q2CoCYvjBQdFx+JlCCGy24TQtw=
+galben.org/node/internal/storage v0.0.0-20261225221746-9b455d61cb7f h1:5VQ5YChw/GfI2DoNWBUKPuHNPY2VwqP1txuCE43ShnU=
+galben.org/node/internal/storage v0.0.0-20261225221746-9b455d61cb7f/go.mod h1:D3e4gmlxcgZC/j4TrcI4rrQ30slg0wQhAx/ggfQORkQ=
