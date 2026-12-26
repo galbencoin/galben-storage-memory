@@ -28,7 +28,7 @@ func TestPersistentTree(t *testing.T) {
 			last := ""
 			count := 0
 			v.Range("", "z", func(k string, n int) bool {
-				if k <= last || model[k] != n {
+				if expected, ok := model[k]; k <= last || !ok || expected != n {
 					t.Fatal(k, n)
 				}
 				last = k
@@ -40,6 +40,7 @@ func TestPersistentTree(t *testing.T) {
 			}
 		}
 	}
+	checkSnapshot(t, v, model)
 	if v.(*node[int]).depth() > 15 {
 		t.Fatal("unbalanced")
 	}
