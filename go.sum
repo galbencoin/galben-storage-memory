@@ -1,2 +1,2 @@
-galben.org/node/internal/storage v0.0.0-20261225221746-9b455d61cb7f h1:5VQ5YChw/GfI2DoNWBUKPuHNPY2VwqP1txuCE43ShnU=
-galben.org/node/internal/storage v0.0.0-20261225221746-9b455d61cb7f/go.mod h1:D3e4gmlxcgZC/j4TrcI4rrQ30slg0wQhAx/ggfQORkQ=
+galben.org/node/internal/storage v1.0.0 h1:MelTUu/VMmi6SDV/vO2fEyW9kdbZ+Xkr/UNMLmR1ihg=
+galben.org/node/internal/storage v1.0.0/go.mod h1:D3e4gmlxcgZC/j4TrcI4rrQ30slg0wQhAx/ggfQORkQ=
