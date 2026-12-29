@@ -20,9 +20,11 @@ a := empty.Put("x", 1)
 b := a.Put("x", 2) // a still returns 1
 ```
 
-An edit copies only the path from the root to the affected key. The cost of creating a branch or undoing a change therefore does not depend on the number of unrelated entries. Discarding a root releases the nodes that no other view shares.
+Keeping a view or switching back to a saved view takes O(1) time. With n entries, `Get`, `Put` and `Delete` take O(log n) key comparisons. Each edit copies O(log n) nodes and shares untouched subtrees. Nodes become eligible for garbage collection when no live view references them.
 
-`Range` visits keys in `[start, end)` in ascending byte order. The tree does not persist data and does not copy the values it stores, so values must be immutable.
+`Range` visits keys in `[start, end)` in ascending byte order and stops when the visitor returns `false`. It examines O(log n + k) nodes for k visited entries.
+
+The tree does not persist data or deep-copy stored values. Values must be immutable. Multiple goroutines can read the same view and derive independent branches concurrently. If a goroutine replaces a shared view variable, synchronize reads and writes to that variable.
 
 ## Requirements
 
@@ -37,7 +39,9 @@ Run from this repository directory:
 go test ./...
 ```
 
-The tests cover rotations, range boundaries, snapshots and random edit sequences on independent branches.
+To check concurrent access, run `go test -race ./...`.
+
+The tests cover AVL balance after each edit, snapshots, binary key ranges, early termination, subtree pruning and concurrent branches.
 
 ## License
 

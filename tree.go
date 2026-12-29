@@ -1,6 +1,8 @@
 // Package memory provides an immutable AVL tree for local validation.
-// Copying the search path keeps branch creation and undo independent of
-// the number of unrelated accounts. Discarding a root releases its history.
+// Retaining or restoring a view takes O(1) time. Each edit copies O(log n)
+// nodes and shares untouched subtrees with the original view.
+// With immutable values, goroutines can read and branch from the same view
+// concurrently. Synchronize access to a shared variable when replacing its view.
 package memory
 
 import "galben.org/node/internal/storage"

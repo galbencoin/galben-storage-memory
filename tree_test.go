@@ -24,6 +24,7 @@ func TestPersistentTree(t *testing.T) {
 		if got, ok := before.Get(key); got != old || ok != found {
 			t.Fatal("snapshot modified")
 		}
+		checkSnapshot(t, v, model)
 		if i%50 == 0 {
 			last := ""
 			count := 0
